@@ -1,0 +1,80 @@
+body {
+    font-family: 'Times New Roman', serif;
+    background-color: #FFFFFF;
+    margin: 0;
+    padding: 0;
+}
+header {
+    background-color: #7FFF00;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo img {
+    max-height: 60px;
+}
+.user-info {
+    font-weight: bold;
+}
+main {
+    padding: 20px;
+}
+h1 {
+    color: #000;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background-color: #00FA9A;
+}
+tr.high-discount {
+    background-color: #2E8B57 !important;
+}
+tr.out-of-stock {
+    background-color: #ADD8E6 !important;
+}
+.old-price {
+    text-decoration: line-through;
+    color: red;
+    margin-right: 5px;
+}
+.new-price {
+    color: black;
+    font-weight: bold;
+}
+.error {
+    color: red;
+    background-color: #ffeeee;
+    padding: 10px;
+    border: 1px solid red;
+    margin-bottom: 10px;
+}
+.filters form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.actions {
+    margin-bottom: 15px;
+}
+.button, .guest-link {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #7FFF00;
+    text-decoration: none;
+    color: black;
+    border-radius: 4px;
+}
+.guest-link {
+    background-color: #00FA9A;
+    margin-left: 10px;
+}

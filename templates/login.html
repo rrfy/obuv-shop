@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Вход в систему{% endblock %}
+{% block content %}
+<div class="login-container">
+    <h2>Вход</h2>
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="/auth/login">
+        <div>
+            <label>Логин:</label>
+            <input type="text" name="login" required>
+        </div>
+        <div>
+            <label>Пароль:</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit">Войти</button>
+        <a href="/auth/guest" class="guest-link">Войти как гость</a>
+    </form>
+</div>
+{% endblock %}

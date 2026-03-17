@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{% if order %}Редактирование заказа{% else %}Добавление заказа{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if order %}Редактирование заказа №{{ order.id }}{% else %}Новый заказ{% endif %}</h1>
+<form method="post" action="{% if order %}/orders/edit/{{ order.id }}{% else %}/orders/add{% endif %}">
+    {% if order %}
+    <div>
+        <label>ID заказа:</label>
+        <input type="text" value="{{ order.id }}" readonly>
+    </div>
+    {% endif %}
+    <div>
+        <label>Код получения:</label>
+        <input type="text" name="order_code" value="{{ order.order_code if order else '' }}" required>
+    </div>
+    <div>
+        <label>Дата заказа:</label>
+        <input type="date" name="order_date" value="{{ order.order_date.strftime('%Y-%m-%d') if order else '' }}" required>
+    </div>
+    <div>
+        <label>Дата доставки:</label>
+        <input type="date" name="delivery_date" value="{{ order.delivery_date.strftime('%Y-%m-%d') if order and order.delivery_date else '' }}">
+    </div>
+    <div>
+        <label>Статус:</label>
+        <select name="status">
+            <option value="Новый" {% if order and order.status == 'Новый' %}selected{% endif %}>Новый</option>
+            <option value="Завершен" {% if order and order.status == 'Завершен' %}selected{% endif %}>Завершен</option>
+        </select>
+    </div>
+    <div>
+        <label>Клиент:</label>
+        <select name="user_id">
+            {% for u in users %}
+            <option value="{{ u.id }}" {% if order and order.user_id == u.id %}selected{% endif %}>{{ u.full_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label>Пункт выдачи:</label>
+        <select name="pickup_point_id">
+            {% for p in points %}
+            <option value="{{ p.id }}" {% if order and order.pickup_point_id == p.id %}selected{% endif %}>{{ p.address }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label>Состав заказа (формат: product_id:количество, через запятую):</label><br>
+        <textarea name="items_str" rows="4" cols="50">{% if order %}{% for item in order.items %}{{ item.product_id }}:{{ item.quantity }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</textarea>
+        <small>Пример: 1:2, 3:1</small>
+    </div>
+    <button type="submit">Сохранить</button>
+    <a href="/orders">Отмена</a>
+</form>
+{% endblock %}

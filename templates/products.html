@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Товары{% endblock %}
+{% block content %}
+<h1>Список товаров</h1>
+
+{% if user and user.role.name in ['Менеджер', 'Администратор'] %}
+<!-- Фильтры и поиск -->
+<div class="filters">
+    <form method="get" action="/products">
+        <input type="text" name="search" placeholder="Поиск..." value="{{ search }}">
+        <select name="supplier">
+            <option value="Все поставщики">Все поставщики</option>
+            {% for s in suppliers %}
+            <option value="{{ s }}" {% if supplier == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        <select name="sort">
+            <option value="">Без сортировки</option>
+            <option value="stock_asc" {% if sort == 'stock_asc' %}selected{% endif %}>Количество (возр.)</option>
+            <option value="stock_desc" {% if sort == 'stock_desc' %}selected{% endif %}>Количество (убыв.)</option>
+        </select>
+        <button type="submit">Применить</button>
+    </form>
+</div>
+{% endif %}
+
+{% if user and user.role.name == 'Администратор' %}
+<div class="actions">
+    <a href="/products/add" class="button">Добавить товар</a>
+</div>
+{% endif %}
+
+<table class="product-table">
+    <thead>
+        <tr>
+            <th>Фото</th><th>Наименование</th><th>Категория</th><th>Описание</th><th>Производитель</th>
+            <th>Поставщик</th><th>Цена</th><th>Ед. изм.</th><th>Кол-во</th><th>Скидка %</th>
+            {% if user and user.role.name == 'Администратор' %}<th>Действия</th>{% endif %}
+        </tr>
+    </thead>
+    <tbody>
+    {% for p in products %}
+        {% set final_price = p.price * (1 - p.discount/100) %}
+        <tr class="{% if p.discount > 15 %}high-discount{% endif %} {% if p.stock_quantity == 0 %}out-of-stock{% endif %}">
+            <td>
+                {% if p.photo_path %}
+                <img src="/static/{{ p.photo_path }}" alt="фото" width="100">
+                {% else %}
+                <img src="/static/picture.png" alt="нет фото" width="100">
+                {% endif %}
+            </td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category }}</td>
+            <td>{{ p.description or '' }}</td>
+            <td>{{ p.manufacturer }}</td>
+            <td>{{ p.supplier }}</td>
+            <td>
+                {% if p.discount > 0 %}
+                <span class="old-price">{{ "%.2f"|format(p.price) }}</span>
+                <span class="new-price">{{ "%.2f"|format(final_price) }}</span>
+                {% else %}
+                {{ "%.2f"|format(p.price) }}
+                {% endif %}
+            </td>
+            <td>{{ p.unit }}</td>
+            <td>{{ p.stock_quantity }}</td>
+            <td>{{ p.discount }}%</td>
+            {% if user and user.role.name == 'Администратор' %}
+            <td>
+                <a href="/products/edit/{{ p.id }}">✏️</a>
+                <form method="post" action="/products/delete/{{ p.id }}" style="display:inline;" onsubmit="return confirm('Удалить товар?');">
+                    <button type="submit">🗑️</button>
+                </form>
+            </td>
+            {% endif %}
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

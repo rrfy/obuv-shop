@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Заказы{% endblock %}
+{% block content %}
+<h1>Заказы</h1>
+{% if user and user.role.name == 'Администратор' %}
+<div class="actions">
+    <a href="/orders/add" class="button">Добавить заказ</a>
+</div>
+{% endif %}
+<table>
+    <thead>
+        <tr>
+            <th>№</th><th>Код</th><th>Дата заказа</th><th>Дата доставки</th><th>Адрес ПВ</th><th>Клиент</th><th>Статус</th><th>Состав</th>
+            {% if user and user.role.name == 'Администратор' %}<th>Действия</th>{% endif %}
+        </tr>
+    </thead>
+    <tbody>
+    {% for o in orders %}
+        <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.order_code }}</td>
+            <td>{{ o.order_date.strftime('%d.%m.%Y') }}</td>
+            <td>{{ o.delivery_date.strftime('%d.%m.%Y') if o.delivery_date else '' }}</td>
+            <td>{{ o.pickup_point.address }}</td>
+            <td>{{ o.user.full_name }}</td>
+            <td>{{ o.status }}</td>
+            <td>
+                {% for item in o.items %}
+                    {{ item.product.article }} ({{ item.quantity }})<br>
+                {% endfor %}
+            </td>
+            {% if user and user.role.name == 'Администратор' %}
+            <td>
+                <a href="/orders/edit/{{ o.id }}">✏️</a>
+                <form method="post" action="/orders/delete/{{ o.id }}" style="display:inline;" onsubmit="return confirm('Удалить заказ?');">
+                    <button type="submit">🗑️</button>
+                </form>
+            </td>
+            {% endif %}
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

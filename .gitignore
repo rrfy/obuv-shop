@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Database
+*.db
+*.sqlite3
+
+# Environment variables
+.env
+
+# Uploads – игнорируем всё, кроме исходных изображений
+static/uploads/
+!static/uploads/picture.png
+!static/uploads/1.jpg
+!static/uploads/2.jpg
+!static/uploads/3.jpg
+!static/uploads/4.jpg
+!static/uploads/5.jpg
+!static/uploads/6.jpg
+!static/uploads/7.jpg
+!static/uploads/8.jpg
+!static/uploads/9.jpg
+!static/uploads/10.jpg
+!static/uploads/Icon.JPG
+!static/uploads/Icon.ico
+!static/uploads/Icon.png
+
+# IDE
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
